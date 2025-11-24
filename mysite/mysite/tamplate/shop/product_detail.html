@@ -1,0 +1,12 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>{{ product.name }}</title></head>
+<body>
+  <a href="{% url 'shop:products' %}">Back to products</a>
+  <h1>{{ product.name }}</h1>
+  <p>ფასი: {{ product.price }}</p>
+  <p>აღწერა: {{ product.description }}</p>
+  <p>მარაგი: {{ product.stock }}</p>
+  <p>შექმნილი: {{ product.created_at }}</p>
+</body>
+</html>

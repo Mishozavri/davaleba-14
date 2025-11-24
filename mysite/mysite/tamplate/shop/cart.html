@@ -1,0 +1,22 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>My Cart</title></head>
+<body>
+  <a href="{% url 'shop:products' %}">Back to products</a>
+  <h1>კალათა — {{ request.user.username }}</h1>
+
+  <p>პროდუქტების რაოდენობა: {{ cart.total_items }}</p>
+  <p>ჯამი: {{ cart.total_price }}</p>
+  <hr>
+
+  <ul>
+    {% for p in products %}
+      <li>
+        <a href="{% url 'shop:product_detail' p.slug %}">{{ p.name }}</a> — {{ p.price }}
+      </li>
+    {% empty %}
+      <li>თქვენი კალათა ცარიელია</li>
+    {% endfor %}
+  </ul>
+</body>
+</html>
